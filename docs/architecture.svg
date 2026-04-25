@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box     { fill:#f8fafc; stroke:#334155; stroke-width:1.5; rx:8; ry:8; }
+      .ingest  { fill:#eff6ff; stroke:#2563eb; }
+      .store   { fill:#f0fdf4; stroke:#16a34a; }
+      .query   { fill:#fef3c7; stroke:#d97706; }
+      .gen     { fill:#fae8ff; stroke:#a21caf; }
+      .label   { font-size:13px; fill:#0f172a; }
+      .small   { font-size:11px; fill:#475569; }
+      .title   { font-size:14px; font-weight:600; fill:#0f172a; }
+      .stage   { font-size:11px; font-weight:600; fill:#64748b; letter-spacing:.05em; }
+      .edge    { stroke:#475569; stroke-width:1.5; fill:none; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="20" y="28" class="title">Thesis RAG — pipeline</text>
+
+  <!-- INGESTION ROW -->
+  <text x="20" y="62" class="stage">INGESTION (one-time per PDF)</text>
+
+  <rect class="box ingest" x="20"  y="78" width="130" height="56"/>
+  <text x="85"  y="105" text-anchor="middle" class="label">PDFs</text>
+  <text x="85"  y="122" text-anchor="middle" class="small">data/pdfs/</text>
+
+  <rect class="box ingest" x="180" y="78" width="130" height="56"/>
+  <text x="245" y="105" text-anchor="middle" class="label">pypdf</text>
+  <text x="245" y="122" text-anchor="middle" class="small">(page_num, text)</text>
+
+  <rect class="box ingest" x="340" y="78" width="160" height="56"/>
+  <text x="420" y="105" text-anchor="middle" class="label">chunker</text>
+  <text x="420" y="122" text-anchor="middle" class="small">500 tok / 75 overlap</text>
+
+  <rect class="box ingest" x="530" y="78" width="160" height="56"/>
+  <text x="610" y="105" text-anchor="middle" class="label">MiniLM-L6-v2</text>
+  <text x="610" y="122" text-anchor="middle" class="small">384-dim embeddings</text>
+
+  <rect class="box store" x="720" y="78" width="140" height="56"/>
+  <text x="790" y="105" text-anchor="middle" class="label">ChromaDB</text>
+  <text x="790" y="122" text-anchor="middle" class="small">data/chroma/</text>
+
+  <!-- arrows ingestion row -->
+  <line class="edge" x1="150" y1="106" x2="180" y2="106" marker-end="url(#arrow)"/>
+  <line class="edge" x1="310" y1="106" x2="340" y2="106" marker-end="url(#arrow)"/>
+  <line class="edge" x1="500" y1="106" x2="530" y2="106" marker-end="url(#arrow)"/>
+  <line class="edge" x1="690" y1="106" x2="720" y2="106" marker-end="url(#arrow)"/>
+
+  <!-- metadata sidebar -->
+  <rect class="box" x="340" y="160" width="160" height="42" fill="#f1f5f9"/>
+  <text x="420" y="180" text-anchor="middle" class="small">+ metadata:</text>
+  <text x="420" y="195" text-anchor="middle" class="small">source, page_start, page_end</text>
+  <line class="edge" x1="420" y1="134" x2="420" y2="160" marker-end="url(#arrow)"/>
+  <path class="edge" d="M 500 181 Q 690 181 790 134" marker-end="url(#arrow)"/>
+
+  <!-- divider -->
+  <line x1="20" y1="240" x2="860" y2="240" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- QUERY ROW -->
+  <text x="20" y="270" class="stage">QUERY (per question)</text>
+
+  <rect class="box query" x="20"  y="290" width="140" height="56"/>
+  <text x="90"  y="317" text-anchor="middle" class="label">user question</text>
+  <text x="90"  y="334" text-anchor="middle" class="small">Streamlit chat input</text>
+
+  <rect class="box query" x="190" y="290" width="140" height="56"/>
+  <text x="260" y="317" text-anchor="middle" class="label">MiniLM-L6-v2</text>
+  <text x="260" y="334" text-anchor="middle" class="small">embed query</text>
+
+  <rect class="box store" x="360" y="290" width="160" height="56"/>
+  <text x="440" y="317" text-anchor="middle" class="label">top-k cosine</text>
+  <text x="440" y="334" text-anchor="middle" class="small">k=5 chunks + metadata</text>
+
+  <rect class="box gen" x="550" y="290" width="160" height="56"/>
+  <text x="630" y="317" text-anchor="middle" class="label">prompt builder</text>
+  <text x="630" y="334" text-anchor="middle" class="small">[Source N] format</text>
+
+  <rect class="box gen" x="740" y="290" width="120" height="56"/>
+  <text x="800" y="317" text-anchor="middle" class="label">Groq</text>
+  <text x="800" y="334" text-anchor="middle" class="small">llama-3.3-70b</text>
+
+  <line class="edge" x1="160" y1="318" x2="190" y2="318" marker-end="url(#arrow)"/>
+  <line class="edge" x1="330" y1="318" x2="360" y2="318" marker-end="url(#arrow)"/>
+  <line class="edge" x1="520" y1="318" x2="550" y2="318" marker-end="url(#arrow)"/>
+  <line class="edge" x1="710" y1="318" x2="740" y2="318" marker-end="url(#arrow)"/>
+
+  <!-- back to UI -->
+  <rect class="box" x="320" y="380" width="240" height="56" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="440" y="407" text-anchor="middle" class="label">streamed answer + citations</text>
+  <text x="440" y="424" text-anchor="middle" class="small">collapsible source panels in UI</text>
+
+  <path class="edge" d="M 800 346 Q 800 410 560 410" marker-end="url(#arrow)"/>
+
+  <!-- store -> retrieval link -->
+  <path class="edge" stroke-dasharray="3 3" d="M 790 134 Q 790 220 440 290"/>
+  <text x="610" y="220" class="small">indexed chunks</text>
+</svg>

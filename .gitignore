@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Data and indexes (too big for git, also user-specific)
+data/pdfs/*
+!data/pdfs/.gitkeep
+data/chroma/*
+!data/chroma/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
